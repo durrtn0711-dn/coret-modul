@@ -1,4 +1,4 @@
-const key='coret-modul-3';const index=new URL('index.html',self.registration.scope).href;
+const key='coret-modul-5';const index=new URL('index.html',self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(key);await c.addAll(['./index.html','./manifest.webmanifest','./cat-192.png','./cat-512.png']);await self.skipWaiting()})()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all(['coret-modul-1','coret-modul-2'].map(k=>caches.delete(k)));await self.clients.claim()})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all(['coret-modul-1','coret-modul-2','coret-modul-3','coret-modul-4'].map(k=>caches.delete(k)));await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const url=new URL(e.request.url);if(e.request.method!=='GET'||url.origin!==location.origin)return;const scope=self.registration.scope;const main=url.href===scope||url.href===index;if(!main&&!['manifest.webmanifest','cat-192.png','cat-512.png'].some(n=>url.href===new URL(n,scope).href))return;e.respondWith(caches.open(key).then(async c=>await c.match(main?index:e.request)||fetch(e.request)))});
