@@ -1,0 +1,3 @@
+const key='coret-modul-2';self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['./','./index.html','./app.js','./manifest.webmanifest','./cat-64.png','./cat-192.png','./cat-512.png']))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.open(key).then(async c=>{const hit=await c.match(e.request);if(hit)return hit;let r=await fetch(e.request);if(r.ok&&!r.redirected&&new URL(e.request.url).pathname.includes('/lib/'))await c.put(e.request,r.clone());return r}))});
+
+self.addEventListener('activate', e => e.waitUntil(caches.delete('coret-modul-1')));
